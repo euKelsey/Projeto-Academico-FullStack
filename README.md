@@ -1,100 +1,107 @@
-# Fast Splash — Projeto Acadêmico Full Stack
+# Fast Splash — Full Stack
 
-Sistema Full Stack desenvolvido como projeto acadêmico para simular o gerenciamento de um lava-rápido.
+![Status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow?style=flat-square)
+![Java](https://img.shields.io/badge/Java-B07219?style=flat-square&logo=openjdk&logoColor=white)
+![Flutter](https://img.shields.io/badge/Flutter-027DFD?style=flat-square&logo=flutter&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-1875BA?style=flat-square&logo=docker&logoColor=white)
 
-O projeto integra uma aplicação mobile em **Flutter/Dart**, um sistema Web e backend em **Java/JSP e Jakarta Servlets**, além de um banco de dados relacional **MySQL**.
+Projeto pessoal Full Stack originado de uma atividade acadêmica, voltado à gestão de um lava-rápido. Integra sistema Web, aplicativo mobile, backend Java e banco de dados relacional.
+
+**Status:** em desenvolvimento, com reestruturação progressiva do backend e ampliação da cobertura de testes.
 
 ## Funcionalidades
 
-### Aplicativo Mobile
+### Aplicativo mobile
 
-- Cadastro e autenticação de clientes
-- Gerenciamento de veículos
-- Consulta de serviços disponíveis
-- Realização e cancelamento de agendamentos
-- Acompanhamento de serviços
-- Consulta de histórico e pagamentos simulados
+- Cadastro e autenticação de clientes.
+- Gerenciamento de veículos.
+- Consulta de serviços.
+- Realização e cancelamento de agendamentos.
+- Acompanhamento de serviços, histórico e pagamentos simulados.
 
 ### Sistema Web
 
-- Gerenciamento de clientes e veículos
-- Cadastro e gerenciamento de serviços
-- Controle de agendamentos e atendimentos
-- Gerenciamento de colaboradores
-- Controle de pagamentos
-- Acesso conforme o perfil do colaborador
+- Gerenciamento de clientes, veículos, serviços e colaboradores.
+- Controle de agendamentos e atendimentos.
+- Controle de pagamentos simulados.
+- Controle de acesso conforme o perfil do colaborador.
 
-## Tecnologias utilizadas
+## Tecnologias e arquitetura
 
-**Mobile:** Flutter e Dart
-
-**Backend e Web:** Java, JSP, Jakarta Servlets, JDBC e Apache Tomcat
-
-**Banco de dados:** MySQL e Aiven
-
-**Infraestrutura:** Docker, Render, Git e GitHub
-
-## Arquitetura
-
-O aplicativo Flutter e o sistema Web utilizam o backend Java para processar as operações.
-
-A comunicação com o banco de dados ocorre pelo backend, utilizando JDBC.
+| Camada | Tecnologias |
+|---|---|
+| Mobile | Flutter, Dart |
+| Web e backend | Java, JSP, Jakarta Servlets, JDBC, Apache Tomcat |
+| Banco de dados | MySQL |
+| Infraestrutura e versionamento | Docker, Git, GitHub Actions |
+| Reestruturação em andamento | Maven, HikariCP, SLF4J |
 
 ```text
 Flutter / Navegador
         |
-Backend Java / Servlets
+Java / Servlets / JSP
         |
        JDBC
         |
-    MySQL (Aiven)
+      MySQL
 ```
+
+A comunicação com o banco ocorre pelo backend. A reestruturação introduz pool de conexões e gerenciamento centralizado de transações, preparando a evolução das camadas de serviço.
 
 ## Banco de dados
 
-O banco `lava_rapido` contém as tabelas responsáveis pelo gerenciamento das principais operações do sistema.
+O schema atual utiliza o banco `fast_splash`, com nove tabelas para clientes, veículos, serviços, agendamentos, atendimentos, colaboradores, pagamentos e relacionamentos.
 
-Os scripts de criação e dados iniciais estão disponíveis na pasta `database/`.
+Os arquivos `database/schema.sql`, `database/seed.sql` e `database/migrations/` concentram a estrutura, os dados fictícios e as migrações. Execute o seed apenas em ambiente de desenvolvimento apropriado.
 
-## Execução
+## Execução local
 
-### Aplicativo Flutter
+- Configure MySQL e execute os scripts de estrutura e dados iniciais conforme a branch utilizada.
+- Configure o backend Java/Tomcat usando as variáveis de ambiente `FASTSPLASH_DB_URL`, `FASTSPLASH_DB_USER` e `FASTSPLASH_DB_PASSWORD`.
+- Não armazene credenciais reais no repositório.
+- Configure o endereço da API para o ambiente utilizado antes de executar o aplicativo.
 
 ```bash
+git clone https://github.com/euKelsey/Projeto-Academico-FullStack.git
+cd Projeto-Academico-FullStack
 flutter pub get
-flutter run
+flutter run --dart-define=API_BASE_URL=<URL_DO_BACKEND>
 ```
 
-A execução requer um backend acessível e o endereço da API configurado para o ambiente utilizado.
+Substitua o marcador pela URL acessível ao dispositivo. A implantação online em Render/Aiven será revisitada posteriormente; não há garantia de disponibilidade do ambiente hospedado nesta fase.
 
-### Backend
+## Branches e evolução
 
-O sistema Web utiliza Java e Apache Tomcat, com conexão ao MySQL por meio de variáveis de ambiente.
+- `main`: versão de referência disponível no repositório.
+- [`desenvolvimento/reestruturacao-fullstack`](https://github.com/euKelsey/Projeto-Academico-FullStack/tree/desenvolvimento/reestruturacao-fullstack): modernização ativa, com infraestrutura de testes, pool de conexões HikariCP e gerenciamento de transações.
 
-### Ambiente online
+As melhorias da branch de desenvolvimento ainda não foram incorporadas à main.
 
-O backend e a aplicação Web possuem configuração de implantação no Render, utilizando o banco MySQL hospedado no Aiven.
+## Qualidade e testes
 
-Para executar o aplicativo com o backend online:
+Regressão geral registrada em 27/11/2026 na branch de reestruturação (Bloco A):
 
-```bash
-flutter run --dart-define=API_BASE_URL=https://fast-splash.onrender.com
-```
+| Suite | Testes aprovados |
+|---|---:|
+| Java unitários e MySQL | 456 |
+| API HTTP Java | 197 |
+| Playwright Web | 534 |
+| Flutter unitários e widgets | 316 |
+| Flutter HTTP real | 12 |
+| Total | 1.515 |
 
-## Conceitos trabalhados
+[Documentação da arquitetura e dos resultados](https://github.com/euKelsey/Projeto-Academico-FullStack/blob/desenvolvimento/reestruturacao-fullstack/docs/arquitetura-backend.md)
 
-- Desenvolvimento Full Stack
-- Programação orientada a objetos
-- APIs e arquitetura cliente-servidor
-- Operações CRUD
-- Banco de dados relacional
-- Autenticação e controle de acesso
-- Integração entre Web, Mobile e Backend
-- Versionamento com Git e GitHub
-- Deploy de aplicações
+## Próximos passos
 
-## Observações
+- Evoluir a camada de serviços e centralizar validações.
+- Padronizar DTOs e tratamento de exceções.
+- Aprimorar autenticação, autorização e logging.
+- Preservar as funcionalidades existentes com testes de regressão.
 
-O sistema utiliza dados fictícios e pagamentos simulados, sem integração com instituições financeiras.
+O projeto utiliza dados fictícios e pagamentos simulados, sem integração financeira real.
 
-**Finalidade:** projeto desenvolvido exclusivamente para fins acadêmicos, estudos e demonstrações.
+---
+
+*Projeto pessoal em evolução, com foco em arquitetura, qualidade de software e integração entre Web e Mobile.*
